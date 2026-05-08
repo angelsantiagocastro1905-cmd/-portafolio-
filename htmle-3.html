@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vint Cerf — Padre del Internet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --accent: #00d4ff;
+      --accent2: #ff6b35;
+      --gold: #f4c542;
+      --text: #e8eaf0;
+      --muted: #8892a4;
+      --border: rgba(0, 212, 255, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Source Serif 4', serif;
+      overflow-x: hidden;
+    }
+
+    /* Background network effect */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(0,212,255,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255,107,53,0.05) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(244,197,66,0.03) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 8vw;
+      gap: 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-left {
+      animation: fadeSlideLeft 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-label {
+      display: inline-block;
+      font-family: 'Source Serif 4', serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.35rem 0.9rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin-top: 1.5rem;
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    .hero-dates {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .hero-date-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-date-item .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-date-item .value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* Hero visual */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fadeSlideRight 1.2s ease 0.3s forwards;
+      opacity: 0;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 340px;
+      height: 400px;
+    }
+
+    .portrait-circle {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1a2a3a 0%, #0d1b2a 100%);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6rem;
+      position: absolute;
+      top: 40px;
+      left: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0,212,255,0.1), inset 0 0 40px rgba(0,0,0,0.5);
+    }
+
+    .orbit {
+      position: absolute;
+      border: 1px dashed rgba(0,212,255,0.2);
+      border-radius: 50%;
+      animation: spin 20s linear infinite;
+    }
+    .orbit:nth-child(1) { width: 360px; height: 360px; top: 10px; left: -10px; }
+    .orbit:nth-child(2) { width: 420px; height: 420px; top: -20px; left: -40px; animation-duration: 30s; animation-direction: reverse; }
+
+    .orbit-dot {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .protocol-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 0;
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      padding: 0.6rem 1.2rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* TIMELINE SECTION */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 8vw;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--accent), transparent);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeSlideLeft 0.8s ease forwards;
+    }
+
+    .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+    .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+    .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+    .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+    .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+    .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+
+    .timeline-dot {
+      position: absolute;
+      left: -3.4rem;
+      top: 0.3rem;
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .timeline-year {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.97rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 640px;
+    }
+
+    /* STATS */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: background 0.3s ease;
+    }
+
+    .stat-card:hover {
+      background: rgba(0,212,255,0.05);
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* LEGADO */
+    .legado-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .legado-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .legado-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .legado-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--accent2));
+    }
+
+    .legado-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .legado-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .legado-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    /* QUOTE */
+    .quote-section {
+      background: var(--surface);
+      border-left: 4px solid var(--gold);
+      margin: 4rem 0;
+      padding: 3rem 4rem;
+      position: relative;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .quote-author {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 3rem 8vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeSlideLeft {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeSlideRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 5rem 6vw; }
+      .hero-right { display: none; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .legado-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <span class="hero-label">Biografía — Tecnología</span>
+      <h1>
+        Vint
+        <span>Cerf</span>
+      </h1>
+      <p class="hero-subtitle">
+        Científico de la computación estadounidense, cofundador del protocolo TCP/IP
+        y reconocido mundialmente como el <strong style="color: var(--accent)">Padre del Internet</strong>.
+      </p>
+      <div class="hero-dates">
+        <div class="hero-date-item">
+          <span class="label">Nacimiento</span>
+          <span class="value">1943</span>
+        </div>
+        <div class="hero-date-item">
+          <span class="label">TCP/IP</span>
+          <span class="value">1972</span>
+        </div>
+        <div class="hero-date-item">
+          <span class="label">Premio Turing</span>
+          <span class="value">2004</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="portrait-frame">
+        <div class="orbit">
+          <div class="orbit-dot"></div>
+        </div>
+        <div class="orbit"></div>
+        <div class="portrait-circle">🌐</div>
+        <div class="protocol-badge">TCP / IP</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section" style="padding-bottom: 2rem;">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">1943</div>
+        <div class="stat-label">Año de nacimiento</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Años de carrera</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">5B+</div>
+        <div class="stat-label">Usuarios de Internet</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">20+</div>
+        <div class="stat-label">Doctorados honoris causa</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Trayectoria</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1943</div>
+        <div class="timeline-title">Nacimiento en New Haven</div>
+        <div class="timeline-desc">
+          Vinton Gray Cerf nace el 23 de junio en New Haven, Connecticut. Desde joven muestra interés por las matemáticas y la ciencia.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1965 – 1972</div>
+        <div class="timeline-title">Formación académica en Stanford y UCLA</div>
+        <div class="timeline-desc">
+          Obtiene su licenciatura en matemáticas en Stanford (1965), su maestría en ciencias de la computación en UCLA (1970) y su doctorado nuevamente en Stanford (1972).
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1972</div>
+        <div class="timeline-title">Invención del Protocolo TCP/IP</div>
+        <div class="timeline-desc">
+          Junto a Robert Kahn, diseña el protocolo de comunicaciones TCP/IP para DARPA, el conjunto de reglas que permite que todas las redes del mundo se comuniquen entre sí. Este es el cimiento técnico del Internet moderno.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1982</div>
+        <div class="timeline-title">Primer correo electrónico comercial</div>
+        <div class="timeline-desc">
+          Se une a MCI Communications y lidera el desarrollo del primer servicio de correo electrónico comercial que usa Internet, abriendo la puerta a las comunicaciones digitales masivas.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">1992 – 1998</div>
+        <div class="timeline-title">Liderazgo global de Internet</div>
+        <div class="timeline-desc">
+          En 1992 funda y preside la Sociedad de Internet (ISOC). En 1998 se convierte en el primer presidente de la ICANN, el organismo que supervisa la gestión global de nombres y direcciones en Internet.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2004</div>
+        <div class="timeline-title">Premio Turing — El Nobel de la Informática</div>
+        <div class="timeline-desc">
+          Junto a Robert Kahn, recibe el Premio A.M. Turing, el mayor honor en ciencias de la computación, por su trabajo fundacional en el protocolo TCP/IP.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2005 – Presente</div>
+        <div class="timeline-title">Vicepresidente de Google</div>
+        <div class="timeline-desc">
+          Se une a Google como vicepresidente y "evangelista de Internet". Continúa trabajando en proyectos de vanguardia, incluyendo una red interplanetaria en colaboración con la NASA para llevar Internet al espacio.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="section" style="padding-top: 0;">
+    <div class="quote-section">
+      <div class="quote-text">
+        "Internet es un reflejo de nuestra sociedad y ese espejo va a mostrar lo que tengamos si no nos gusta lo que vemos, la solución no es romper el espejo, sino cambiar nuestra forma de ser."
+      </div>
+      <div class="quote-author">— Vint Cerf</div>
+    </div>
+  </section>
+
+  <!-- LEGADO -->
+  <section class="section" style="padding-top: 0;">
+    <div class="section-header">
+      <h2>Legado & Contribuciones</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="legado-grid">
+      <div class="legado-card">
+        <div class="legado-icon">🔗</div>
+        <h3>Protocolo TCP/IP</h3>
+        <p>El lenguaje universal que permite la comunicación entre miles de millones de dispositivos en todo el mundo. Sin TCP/IP, Internet simplemente no existiría en su forma actual.</p>
+      </div>
+      <div class="legado-card">
+        <div class="legado-icon">📧</div>
+        <h3>Email Comercial</h3>
+        <p>Pionero en el desarrollo del primer servicio de correo electrónico que utilizó Internet como red de transporte, transformando la comunicación empresarial para siempre.</p>
+      </div>
+      <div class="legado-card">
+        <div class="legado-icon">🌍</div>
+        <h3>Gobernanza de Internet</h3>
+        <p>Fundador de la Sociedad de Internet y primer presidente de la ICANN, organismos que establecieron el marco de gobernanza global que mantiene a Internet abierto y accesible.</p>
+      </div>
+      <div class="legado-card">
+        <div class="legado-icon">🚀</div>
+        <h3>Internet Interplanetario</h3>
+        <p>Trabaja activamente en extender Internet más allá de la Tierra, desarrollando protocolos para comunicaciones entre planetas en colaboración con la NASA y agencias espaciales.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">Vint Cerf — Padre del Internet</span>
+    <span>1943 · New Haven, Connecticut · Estados Unidos</span>
+    <span>© 2026 Biografía Digital</span>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guía de HTML5 — Desde Cero</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --ink: #1a1714;
+      --accent: #c84b31;
+      --muted: #8a847c;
+      --line: #d4cfc7;
+      --code-bg: #edeae3;
+      --nav-bg: #1a1714;
+      --nav-text: #f5f2ec;
+      --tag: #c84b31;
+      --sidebar-w: 260px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* ── BACK BUTTON ── */
+    .back-btn {
+      position: fixed;
+      top: 24px;
+      left: 24px;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      padding: 8px 16px;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .back-btn:hover { background: var(--accent); }
+    .back-btn svg { width: 14px; height: 14px; }
+
+    /* ── COVER ── */
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 80px 10vw;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      opacity: 0.5;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      opacity: 0.6;
+    }
+    .cover-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .cover h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: 1.05;
+      color: var(--ink);
+      max-width: 700px;
+    }
+    .cover h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .cover-desc {
+      margin-top: 28px;
+      max-width: 480px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+    .cover-meta {
+      margin-top: 48px;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .cover-meta span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+    .cover-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      padding: 12px 24px;
+      border-radius: 2px;
+      transition: opacity 0.2s;
+    }
+    .cover-cta:hover { opacity: 0.85; }
+
+    /* ── LAYOUT ── */
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR NAV ── */
+    nav.sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--nav-bg);
+      color: var(--nav-text);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 48px 0 32px;
+    }
+    .nav-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 28px;
+      margin-bottom: 20px;
+    }
+    nav.sidebar ul { list-style: none; }
+    nav.sidebar ul li a {
+      display: block;
+      padding: 9px 28px;
+      font-size: 0.85rem;
+      color: rgba(245,242,236,0.65);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      font-weight: 300;
+    }
+    nav.sidebar ul li a:hover {
+      color: var(--nav-text);
+      border-left-color: var(--accent);
+      background: rgba(255,255,255,0.04);
+    }
+    nav.sidebar ul li a .num {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--accent);
+      margin-right: 8px;
+      opacity: 0.9;
+    }
+    .nav-sep {
+      height: 1px;
+      background: rgba(255,255,255,0.07);
+      margin: 16px 28px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    main {
+      flex: 1;
+      padding: 72px 64px;
+      max-width: 900px;
+    }
+
+    /* ── SECTION ── */
+    section {
+      margin-bottom: 80px;
+      padding-top: 20px;
+    }
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin: 32px 0 12px;
+    }
+    p {
+      color: #3d3830;
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+    strong { font-weight: 500; color: var(--ink); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--line);
+      margin: 0 0 72px;
+    }
+
+    /* ── CODE BLOCK ── */
+    pre {
+      background: var(--code-bg);
+      border-left: 3px solid var(--accent);
+      border-radius: 2px;
+      padding: 20px 24px;
+      overflow-x: auto;
+      margin: 20px 0 24px;
+      position: relative;
+    }
+    pre code {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: #2e2a24;
+    }
+    .code-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    code {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85em;
+      background: var(--code-bg);
+      padding: 2px 7px;
+      border-radius: 2px;
+      color: var(--accent);
+    }
+
+    /* ── TIPS / CALLOUTS ── */
+    .tip {
+      background: #edeae3;
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      border-radius: 2px;
+      margin: 20px 0;
+      font-size: 0.92rem;
+    }
+    .tip strong { color: var(--accent); }
+
+    /* ── TAG CHIP ── */
+    .chip {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      background: var(--code-bg);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 2px 8px;
+      margin: 2px 3px;
+      color: var(--ink);
+    }
+
+    /* ── OBJECTIVE BOX ── */
+    .objective {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 28px 32px;
+      margin: 28px 0;
+      background: #fff;
+    }
+    .objective-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .objective p { margin-bottom: 0; }
+
+    /* ── STEP LIST ── */
+    ol.steps { padding-left: 0; counter-reset: step-counter; list-style: none; }
+    ol.steps li {
+      counter-increment: step-counter;
+      padding: 14px 0 14px 52px;
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      font-weight: 300;
+      color: #3d3830;
+    }
+    ol.steps li::before {
+      content: counter(step-counter, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      top: 18px;
+    }
+
+    /* ── PREVIEW WINDOW ── */
+    .preview-wrap {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 24px 0;
+    }
+    .preview-bar {
+      background: var(--code-bg);
+      padding: 10px 16px;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .preview-bar span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot-r { background: #e05252; }
+    .dot-y { background: #e0a052; }
+    .dot-g { background: #5ec45e; }
+    .preview-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      margin-left: 8px;
+      letter-spacing: 0.1em;
+    }
+    .preview-body {
+      padding: 32px 28px;
+      background: #fff;
+    }
+
+    /* ── FINAL PROJECT PREVIEW ── */
+    .fp-body {
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
+    .fp-header {
+      background: #2c3e50;
+      color: white;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .fp-header nav a {
+      color: rgba(255,255,255,0.8);
+      margin-left: 14px;
+      font-size: 13px;
+      text-decoration: none;
+    }
+    .fp-hero {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .fp-hero h1 { font-size: 22px; margin-bottom: 8px; }
+    .fp-hero p { font-size: 13px; opacity: 0.9; }
+    .fp-hero button {
+      margin-top: 16px;
+      padding: 9px 20px;
+      background: white;
+      color: #764ba2;
+      border: none;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .fp-content {
+      display: flex;
+      gap: 16px;
+      padding: 20px;
+    }
+    .fp-card {
+      flex: 1;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .fp-card h3 { font-size: 14px; margin-bottom: 6px; color: #2c3e50; }
+    .fp-card p { font-size: 12px; color: #666; }
+    .fp-footer {
+      background: #2c3e50;
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 12px;
+      font-size: 11px;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .layout { flex-direction: column; }
+      nav.sidebar { width: 100%; height: auto; position: relative; }
+      main { padding: 40px 24px; }
+      .cover { padding: 80px 24px; }
+    }
+
+    /* ── SCROLL ANIMATION ── */
+    section { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    section.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- BACK BUTTON -->
+  <a href="index.html" class="back-btn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+    Portafolio
+  </a>
+
+  <!-- COVER -->
+  <header class="cover">
+    <div class="cover-label">Mini Curso · Edición 2025</div>
+    <h1>Guía de <em>HTML5</em></h1>
+    <p class="cover-desc">Aprende a construir páginas web desde cero, paso a paso, con el lenguaje base de la web moderna.</p>
+    <div class="cover-meta">
+      <a href="#inicio" class="cover-cta">
+        Comenzar
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <span>8 módulos · Proyecto final incluido</span>
+    </div>
+  </header>
+
+  <!-- LAYOUT -->
+  <div class="layout">
+
+    <!-- SIDEBAR NAV -->
+    <nav class="sidebar" aria-label="Índice de contenido">
+      <div class="nav-title">Índice</div>
+      <ul>
+        <li><a href="#inicio"><span class="num">01</span>¿Qué es HTML5?</a></li>
+        <li><a href="#estructura"><span class="num">02</span>Estructura base</a></li>
+        <li><a href="#etiquetas"><span class="num">03</span>Etiquetas esenciales</a></li>
+        <li><a href="#semantica"><span class="num">04</span>HTML Semántico</a></li>
+        <li><a href="#formularios"><span class="num">05</span>Formularios</a></li>
+        <li><a href="#multimedia"><span class="num">06</span>Multimedia</a></li>
+        <li><a href="#css-basico"><span class="num">07</span>Introducción a CSS3</a></li>
+        <div class="nav-sep"></div>
+        <li><a href="#proyecto"><span class="num">08</span>Proyecto Final 🎯</a></li>
+      </ul>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+
+      <!-- 01 -->
+      <section id="inicio">
+        <div class="section-tag">Módulo 01</div>
+        <h2>¿Qué es HTML5?</h2>
+        <p>
+          <strong>HTML</strong> (HyperText Markup Language) es el lenguaje con el que se construyen todas las páginas de internet. No es un lenguaje de programación — es un lenguaje de <em>marcado</em>: defines el contenido y su significado usando <strong>etiquetas</strong>.
+        </p>
+        <p>
+          La versión 5 (HTML5) es el estándar actual. Introdujo etiquetas semánticas, soporte nativo para audio y video, formularios mejorados y muchas otras características modernas.
+        </p>
+        <div class="objective">
+          <div class="objective-title">¿Para qué sirve?</div>
+          <p>Con HTML5 defines <strong>qué</strong> hay en tu página: textos, imágenes, botones, formularios, menús de navegación. Con CSS le das estilo, y con JavaScript le añades interactividad.</p>
+        </div>
+        <div class="tip"><strong>Dato clave:</strong> Los navegadores (Chrome, Firefox, Safari) leen tu archivo HTML y lo convierten en la página visual que ves en pantalla. Tú escribes el código — el navegador lo interpreta.</div>
+      </section>
+
+      <hr class="divider"/>
+
+      <!-- 02 -->
+      <section id="estructura">
+        <div class="section-tag">Módulo 02</div>
+        <h2>Estructura base de un documento HTML</h2>
+        <p>Todo archivo HTML comienza con la misma estructura mínima. Guárdalo con extensión <code>.html</code> y ábrelo en tu navegador.</p>
+
+        <div class="code-label">index.html — plantilla base</div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;title&gt;Mi primera página&lt;/title&gt;
+    &lt;link rel="stylesheet" href="styles.css" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+
+    &lt;h1&gt;¡Hola, mundo!&lt;/h1&gt;
+    &lt;p&gt;Esta es mi primera página web.&lt;/p&gt;
+
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <h3>¿Qué hace cada parte?</h3>
+        <ol class="steps">
+          <li><code>&lt;!DOCTYPE html&gt;</code> — Le dice al navegador que usarás HTML5.</li>
+          <li><code>&lt;html lang="es"&gt;</code> — Raíz del documento. <code>lang</code> indica el idioma.</li>
+          <li><code>&lt;head&gt;</code> — Metadatos: título, codificación de caracteres, vínculos a CSS y fuentes.</li>
+          <li><code>&lt;meta charset="UTF-8"&gt;</code> — Soporta acentos y caracteres especiales (ñ, á, é…).</li>
+          <li><code>&lt;title&gt;</code> — El texto que aparece en la pestaña del navegador.</li>
+          <li><code>&lt;body&gt;</code> — Todo el contenido visible va aquí.</li>
+        </ol>
+      </section>
+
+      <hr class="divider"/>
+
+      <!-- 03 -->
+      <section id="etiquetas">
+        <div class="section-tag">Módulo 03</div>
+        <h2>Etiquetas esenciales</h2>
+        <p>Las etiquetas HTML definen el tipo de contenido. La mayoría tienen apertura <code>&lt;etiqueta&gt;</code> y cierre <code>&lt;/etiqueta&gt;</code>.</p>
+
+        <h3>Textos y encabezados</h3>
+        <pre><code>&lt;h1&gt;Título principal&lt;/h1&gt;
+&lt;h2&gt;Subtítulo&lt;/h2&gt;
+&lt;h3&gt;Sección&lt;/h3&gt;
+
+&lt;p&gt;Un párrafo de texto normal.&lt;/p&gt;
+&lt;strong&gt;Texto en negrita&lt;/strong&gt;
+&lt;em&gt;Texto en cursiva&lt;/em&gt;</code></pre>
+
+        <h3>Listas</h3>
+        <pre><code>&lt;!-- Lista no ordenada (viñetas) --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Elemento uno&lt;/li&gt;
+  &lt;li&gt;Elemento dos&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Lista ordenada (numerada) --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Primer paso&lt;/li&gt;
+  &lt;li&gt;Segundo paso&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+        <h3>Enlaces e imágenes</h3>
+        <pre><code>&lt;!-- Enlace externo --&gt;
+&lt;a href="https://developer.mozilla.org" target="_blank"&gt;MDN Web Docs&lt;/a&gt;
+
+&lt;!-- Enlace interno (ancla) --&gt;
+&lt;a href="#contacto"&gt;Ir a contacto&lt;/a&gt;
+
+&lt;!-- Imagen --&gt;
+&lt;img src="foto.jpg" alt="Descripción de la imagen" width="400" /&gt;</code></pre>
+
+        <div class="tip"><strong>Buena práctica:</strong> Siempre agrega el atributo <code>alt</code> a tus imágenes. Es obligatorio para accesibilidad y ayuda al SEO.</div>
+      </section>
+
+      <hr class="divider"/>
+
+      <!-- 04 -->
+      <section id="semantica">
+        <div class="section-tag">Módulo 04</div>
+        <h2>HTML Semántico</h2>
+        <p>HTML5 introdujo etiquetas con <strong>significado</strong>. En lugar de usar solo <code>&lt;div&gt;</code> para todo, ahora tienes etiquetas que describen el rol de cada sección.</p>
+
+        <pre><code>&lt;header&gt;
+  &lt;nav&gt;
+    &lt;a href="#inicio"&gt;Inicio&lt;/a&gt;
+    &lt;a href="#servicios"&gt;Servicios&lt;/a&gt;
+    &lt;a href="#contacto"&gt;Contacto&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section id="inicio"&gt;
+    &lt;h1&gt;Bienvenido&lt;/h1&gt;
+    &lt;p&gt;Contenido principal&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;article&gt;
+    &lt;h2&gt;Una publicación&lt;/h2&gt;
+    &lt;p&gt;Contenido independiente que tiene sentido por sí solo.&lt;/p&gt;
+  &lt;/article&gt;
+
+  &lt;aside&gt;
+    &lt;p&gt;Información complementaria o sidebar.&lt;/p&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2025 Mi Sitio Web&lt;/p&gt;
+&lt;/footer&gt;</code></pre>
+
+        <p>Las etiquetas semánticas que debes conocer:</p>
+        <p>
+          <span class="chip">&lt;header&gt;</span>
+          <span class="chip">&lt;nav&gt;</span>
+          <span class="chip">&lt;main&gt;</span>
+          <span class="chip">&lt;section&gt;</span>
+          <span class="chip">&lt;article&gt;</span>
+          <span class="chip">&lt;aside&gt;</span>
+          <span class="chip">&lt;footer&gt;</span>
+        </p>
+      </section>
+
+      <hr class="divider"/>
+
+      <!-- 05 -->
+      <section id="formularios">
+        <div class="section-tag">Módulo 05</div>
+        <h2>Formularios</h2>
+        <p>Los formularios permiten que los usuarios ingresen datos. HTML5 añadió tipos de entrada muy útiles.</p>
+
+        <pre><code>&lt;form action="/enviar" method="POST"&gt;
+
+  &lt;label for="nombre"&gt;Nombre completo&lt;/label&gt;
+  &lt;input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required /&gt;
+
+  &lt;label for="email"&gt;Correo electrónico&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required /&gt;
+
+  &lt;label for="mensaje"&gt;Mensaje&lt;/label&gt;
+  &lt;textarea id="mensaje" name="mensaje" rows="5"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+
+        <h3>Tipos de input en HTML5</h3>
+        <p>
+          <span class="chip">text</span>
+          <span class="chip">email</span>
+          <span class="chip">password</span>
+          <span class="chip">number</span>
+          <span class="chip">date</span>
+          <span class="chip">tel</span>
+          <span class="chip">url</span>
+          <span class="chip">checkbox</span>
+          <span class="chip">radio</span>
+          <span class="chip">range</span>
+          <span class="chip">file</span>
+        </p>
+        <div class="tip"><strong>Pro tip:</strong> El atributo <code>required</code> hace que el campo sea obligatorio. El navegador valida automáticamente antes de enviar el formulario.</div>
+      </section>
+
+      <hr class="divider"/>
+
+      <!-- 06 -->
+      <section id="multimedia">
+        <div class="section-tag">Módulo 06</div>
+        <h2>Multimedia</h2>
+        <p>HTML5 permite embeber audio y video sin plugins externos.</p>
+
+        <h3>Video</h3>
+        <pre><code>&lt;video controls width="640" height="360"&gt;
+  &lt;source src="video.mp4" type="video/mp4" /&gt;
+  Tu navegador no soporta el elemento video.
+&lt;/video&gt;</code></pre>
+
+        <h3>Audio</h3>
+        <pre><code>&lt;audio controls&gt;
+  &lt;source src="cancion.mp3" type="audio/mpeg" /&gt;
+  Tu navegador no soporta el elemento audio.
+&lt;/audio&gt;</code></pre>
+
+        <h3>Incrustar un video de YouTube</h3>
+        <pre><code>&lt;iframe
+  width="560"
+  height="315"
+  src="https://www.youtube.com/embed/TU_ID_DE_VIDEO"
+  title="Video"
+  frameborder="0"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre>
+      </section>
+
+      <hr class="divider"/>
+
+      <!-- 07 -->
+      <section id="css-basico">
+        <div class="section-tag">Módulo 07</div>
+        <h2>Introducción a CSS3</h2>
+        <p>Con CSS controlas el estilo visual: colores, fuentes, espaciados y diseño. Puedes escribirlo en un archivo <code>styles.css</code> enlazado desde el <code>&lt;head&gt;</code>.</p>
+
+        <pre><code>/* styles.css */
+
+/* Seleccionar por etiqueta */
+body {
+  font-family: sans-serif;
+  background: #f5f5f5;
+  margin: 0;
+  padding: 0;
+}
+
+/* Seleccionar por clase */
+.tarjeta {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Seleccionar por ID */
+#hero {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* Hover */
+a:hover {
+  color: #c84b31;
+  text-decoration: underline;
+}</code></pre>
+
+        <h3>Flexbox — alinear elementos en fila</h3>
+        <pre><code>.contenedor {
+  display: flex;
+  justify-content: space-between; /* distribuir horizontalmente */
+  align-items: center;            /* centrar verticalmente */
+  gap: 16px;
+}</code></pre>
+
+        <div class="tip"><strong>CSS3 esencial:</strong> <code>display: flex</code> es la herramienta más poderosa para crear layouts. Aprende flexbox y tendrás el 80% de los layouts cubiertos.</div>
+      </section>
+
+      <hr class="divider"/>
+
+      <!-- 08 PROYECTO FINAL -->
+      <section id="proyecto">
+        <div class="section-tag">Módulo 08 · Objetivo Final</div>
+        <h2>Proyecto Final — Página de Presentación</h2>
+        <p>
+          Aplicarás todo lo aprendido para construir una <strong>página de presentación personal</strong> completa, con encabezado, sección hero, tarjetas de contenido y pie de página.
+        </p>
+
+        <div class="objective">
+          <div class="objective-title">🎯 Objetivo</div>
+          <p>Al terminar tendrás una página web real con: encabezado con navegación, sección hero con título y botón, tres tarjetas de información, y un pie de página. Exactamente como la vista previa de abajo.</p>
+        </div>
+
+        <h3>Vista previa del resultado</h3>
+        <div class="preview-wrap">
+          <div class="preview-bar">
+            <span class="dot-r"></span>
+            <span class="dot-y"></span>
+            <span class="dot-g"></span>
+            <span class="preview-label">mi-proyecto/index.html</span>
+          </div>
+          <div class="preview-body">
+            <div class="fp-body">
+              <div class="fp-header">
+                <strong style="color:white;font-size:14px;">MiSitio</strong>
+                <nav>
+                  <a href="#">Inicio</a>
+                  <a href="#">Servicios</a>
+                  <a href="#">Contacto</a>
+                </nav>
+              </div>
+              <div class="fp-hero">
+                <h1>Hola, soy [Tu Nombre]</h1>
+                <p>Desarrollador web · Diseñador · Creador</p>
+                <button>Ver mi trabajo</button>
+              </div>
+              <div class="fp-content">
+                <div class="fp-card">
+                  <h3>🎨 Diseño</h3>
+                  <p>Creo interfaces limpias y fáciles de usar para cualquier dispositivo.</p>
+                </div>
+                <div class="fp-card">
+                  <h3>💻 Desarrollo</h3>
+                  <p>Construyo sitios con HTML5, CSS3 y JavaScript moderno.</p>
+                </div>
+                <div class="fp-card">
+                  <h3>📱 Responsive</h3>
+                  <p>Todos mis proyectos se adaptan a móvil, tablet y escritorio.</p>
+                </div>
+              </div>
+              <div class="fp-footer">© 2025 MiSitio · Hecho con HTML5 y CSS3</div>
+            </div>
+          </div>
+        </div>
+
+        <h3>Código completo del proyecto</h3>
+        <div class="code-label">index.html</div>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Mi Portafolio&lt;/title&gt;
+  &lt;link rel="stylesheet" href="styles.css" /&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;div class="logo"&gt;MiSitio&lt;/div&gt;
+    &lt;nav&gt;
+      &lt;a href="#inicio"&gt;Inicio&lt;/a&gt;
+      &lt;a href="#servicios"&gt;Servicios&lt;/a&gt;
+      &lt;a href="#contacto"&gt;Contacto&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="inicio" class="hero"&gt;
+      &lt;h1&gt;Hola, soy [Tu Nombre]&lt;/h1&gt;
+      &lt;p&gt;Desarrollador web · Diseñador · Creador&lt;/p&gt;
+      &lt;a href="#servicios" class="btn"&gt;Ver mi trabajo&lt;/a&gt;
+    &lt;/section&gt;
+
+    &lt;section id="servicios" class="cards"&gt;
+      &lt;div class="card"&gt;
+        &lt;h3&gt;🎨 Diseño&lt;/h3&gt;
+        &lt;p&gt;Creo interfaces limpias y fáciles de usar.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="card"&gt;
+        &lt;h3&gt;💻 Desarrollo&lt;/h3&gt;
+        &lt;p&gt;Construyo sitios con HTML5, CSS3 y JS.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="card"&gt;
+        &lt;h3&gt;📱 Responsive&lt;/h3&gt;
+        &lt;p&gt;Mis proyectos se adaptan a cualquier pantalla.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="contacto"&gt;
+      &lt;h2&gt;Contáctame&lt;/h2&gt;
+      &lt;form&gt;
+        &lt;input type="text" placeholder="Tu nombre" required /&gt;
+        &lt;input type="email" placeholder="Tu correo" required /&gt;
+        &lt;textarea rows="4" placeholder="Tu mensaje"&gt;&lt;/textarea&gt;
+        &lt;button type="submit"&gt;Enviar mensaje&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2025 MiSitio · Hecho con HTML5 y CSS3&lt;/p&gt;
+  &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <div class="code-label">styles.css</div>
+        <pre><code>* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: sans-serif; background: #f5f5f5; }
+
+/* Encabezado */
+header {
+  background: #2c3e50;
+  color: white;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+}
+.logo { font-weight: bold; font-size: 1.2rem; }
+nav a { color: rgba(255,255,255,0.8); margin-left: 20px; text-decoration: none; }
+nav a:hover { color: white; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  text-align: center;
+  padding: 80px 20px;
+}
+.hero h1 { font-size: 2.5rem; margin-bottom: 12px; }
+.hero p { font-size: 1.1rem; opacity: 0.85; margin-bottom: 28px; }
+.btn {
+  display: inline-block;
+  background: white;
+  color: #764ba2;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.85; }
+
+/* Cards */
+.cards {
+  display: flex;
+  gap: 24px;
+  padding: 60px 32px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.card {
+  flex: 1;
+  background: white;
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+.card h3 { margin-bottom: 10px; color: #2c3e50; }
+.card p { color: #666; line-height: 1.6; }
+
+/* Contacto */
+#contacto {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 60px 32px;
+}
+#contacto h2 { margin-bottom: 24px; color: #2c3e50; }
+#contacto input,
+#contacto textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+#contacto button {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+#contacto button:hover { background: #764ba2; }
+
+/* Footer */
+footer {
+  background: #2c3e50;
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .cards { flex-direction: column; }
+}</code></pre>
+
+        <div class="tip"><strong>¡Listo!</strong> Guarda ambos archivos en la misma carpeta, abre <code>index.html</code> en tu navegador y tendrás tu primera página web completa. Personaliza el nombre, colores y textos a tu gusto.</div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // Scroll reveal animation
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    sections.forEach(s => observer.observe(s));
+
+    // Active nav highlight
+    const navLinks = document.querySelectorAll('nav.sidebar a');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.style.color = '');
+          const active = document.querySelector(`nav.sidebar a[href="#${e.target.id}"]`);
+          if (active) { active.style.color = '#f5f2ec'; active.style.borderLeftColor = '#c84b31'; }
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => sectionObserver.observe(s));
+  </script>
+</body>
+</html>

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio de Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;600;800&family=Barlow:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --negro: #0a0a0a;
+      --azul: #0a4fff;
+      --azul-oscuro: #052db5;
+      --rojo: #e81c1c;
+      --naranja: #ff6a00;
+      --blanco: #f0f0f0;
+      --gris: #1a1a1a;
+      --gris-medio: #2e2e2e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--negro);
+      color: var(--blanco);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ─── GRID LINES ─── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(10,79,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10,79,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ─── PORTADA ─── */
+    .portada {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* Fondo animado con capas */
+    .portada-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .portada-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 40%, rgba(10,79,255,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 60%, rgba(232,28,28,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 50% 90%, rgba(255,106,0,0.1) 0%, transparent 70%);
+    }
+
+    /* Círculos decorativos */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(1px);
+      opacity: 0.12;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb-1 { width: 320px; height: 320px; background: var(--azul); top: -80px; left: -80px; animation-delay: 0s; }
+    .orb-2 { width: 200px; height: 200px; background: var(--rojo); bottom: 60px; right: -60px; animation-delay: -3s; }
+    .orb-3 { width: 150px; height: 150px; background: var(--naranja); top: 40%; left: 10%; animation-delay: -5s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-24px) scale(1.03); }
+    }
+
+    /* Líneas diagonales decorativas */
+    .diag-lines {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      opacity: 0.06;
+    }
+    .diag-lines span {
+      position: absolute;
+      display: block;
+      width: 1px;
+      height: 200%;
+      background: linear-gradient(to bottom, transparent, var(--azul), transparent);
+      transform-origin: top center;
+    }
+    .diag-lines span:nth-child(1) { left: 15%; transform: rotate(20deg); }
+    .diag-lines span:nth-child(2) { left: 30%; transform: rotate(20deg); animation-delay: 1s; }
+    .diag-lines span:nth-child(3) { right: 20%; transform: rotate(-20deg); }
+    .diag-lines span:nth-child(4) { right: 35%; transform: rotate(-20deg); animation-delay: 2s; }
+
+    /* ─── BADGE SEMESTRE ─── */
+    .badge-semestre {
+      position: relative;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      color: var(--naranja);
+      border: 1px solid rgba(255,106,0,0.35);
+      padding: 6px 16px;
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      background: rgba(255,106,0,0.07);
+      animation: fadeDown 0.8s ease both;
+    }
+    .badge-semestre::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: var(--naranja);
+      border-radius: 50%;
+      animation: blink 1.2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    /* ─── TÍTULO PRINCIPAL ─── */
+    .titulo-portada {
+      position: relative;
+      z-index: 10;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 8vw, 7rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      animation: fadeUp 0.9s ease 0.2s both;
+    }
+    .titulo-portada .line-azul { color: var(--azul); display: block; }
+    .titulo-portada .line-blanco { color: var(--blanco); display: block; }
+    .titulo-portada .line-rojo {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--rojo);
+      display: block;
+    }
+    .titulo-portada .num-2 {
+      font-size: 1.4em;
+      color: var(--naranja);
+      -webkit-text-stroke: 0;
+      display: inline;
+    }
+
+    .subtitulo-portada {
+      position: relative;
+      z-index: 10;
+      margin-top: 1.6rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: clamp(0.7rem, 2vw, 0.95rem);
+      letter-spacing: 0.3em;
+      color: rgba(240,240,240,0.45);
+      text-transform: uppercase;
+      animation: fadeUp 0.9s ease 0.5s both;
+    }
+
+    /* Barra decorativa bajo el título */
+    .titulo-bar {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-top: 2.4rem;
+      width: min(500px, 80vw);
+      animation: fadeUp 0.9s ease 0.7s both;
+    }
+    .bar-seg { height: 3px; flex: 1; }
+    .bar-seg.azul { background: var(--azul); }
+    .bar-seg.rojo { background: var(--rojo); flex: 0.4; }
+    .bar-seg.naranja { background: var(--naranja); flex: 0.25; }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(240,240,240,0.3);
+      animation: fadeUp 1s ease 1.2s both;
+    }
+    .scroll-arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, rgba(10,79,255,0.6), transparent);
+      animation: scrollDown 1.6s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ─── SECCIÓN TAREAS ─── */
+    .seccion-tareas {
+      position: relative;
+      padding: 5rem 2rem 6rem;
+      z-index: 2;
+    }
+
+    .seccion-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-bottom: 3.5rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .seccion-header h2 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(240,240,240,0.5);
+    }
+    .header-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(10,79,255,0.4), transparent);
+    }
+    .header-num {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--azul);
+      opacity: 0.6;
+    }
+
+    /* ─── GRID DE CARDS ─── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ─── CARD ─── */
+    .card {
+      position: relative;
+      background: var(--gris);
+      border: 1px solid rgba(255,255,255,0.06);
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--azul), var(--rojo), var(--naranja));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 2;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(10,79,255,0.3);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(10,79,255,0.15);
+    }
+    .card:hover::before { opacity: 1; }
+
+    /* Imagen de referencia */
+    .card-imagen {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background: var(--gris-medio);
+    }
+    .card-imagen img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.5s ease;
+      filter: saturate(0.7) brightness(0.85);
+    }
+    .card:hover .card-imagen img {
+      transform: scale(1.06);
+      filter: saturate(1) brightness(0.95);
+    }
+
+    /* Overlay con número de tarea */
+    .card-imagen-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(10,10,10,0.85) 100%);
+    }
+    .card-num {
+      position: absolute;
+      top: 12px; right: 14px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      color: var(--naranja);
+      background: rgba(10,10,10,0.7);
+      padding: 4px 8px;
+      border: 1px solid rgba(255,106,0,0.3);
+    }
+
+    /* Placeholder sin imagen */
+    .card-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 10px,
+          rgba(255,255,255,0.015) 10px,
+          rgba(255,255,255,0.015) 20px
+        ),
+        var(--gris-medio);
+    }
+    .placeholder-icon {
+      width: 48px; height: 48px;
+      opacity: 0.18;
+      fill: var(--azul);
+    }
+    .placeholder-text {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(240,240,240,0.2);
+      text-transform: uppercase;
+    }
+
+    /* Cuerpo de la card */
+    .card-body {
+      padding: 1.4rem 1.5rem 1.6rem;
+    }
+    .card-tag {
+      display: inline-block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--azul);
+      margin-bottom: 0.7rem;
+    }
+    .card-titulo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 1.4rem;
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+      color: var(--blanco);
+    }
+    .card-descripcion {
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: rgba(240,240,240,0.45);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    /* Botón "Ver tarea" */
+    .btn-ver {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blanco);
+      background: transparent;
+      border: 1px solid rgba(10,79,255,0.5);
+      padding: 10px 20px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: color 0.3s ease, border-color 0.3s ease;
+      text-decoration: none;
+    }
+    .btn-ver::before {
+      content: '';
+      position: absolute;
+      left: -100%; top: 0; bottom: 0;
+      width: 100%;
+      background: linear-gradient(90deg, var(--azul-oscuro), var(--azul));
+      transition: left 0.3s ease;
+      z-index: 0;
+    }
+    .btn-ver:hover::before { left: 0; }
+    .btn-ver:hover { border-color: var(--azul); }
+    .btn-ver span, .btn-ver svg { position: relative; z-index: 1; }
+    .btn-ver svg {
+      width: 14px; height: 14px;
+      transition: transform 0.3s ease;
+    }
+    .btn-ver:hover svg { transform: translateX(4px); }
+
+    /* Divisor entre portada y tareas */
+    .divisor {
+      position: relative;
+      z-index: 2;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(232,28,28,0.4) 20%, rgba(10,79,255,0.4) 50%, rgba(255,106,0,0.4) 80%, transparent);
+      margin: 0 2rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(240,240,240,0.2);
+      text-transform: uppercase;
+    }
+    footer span { color: var(--rojo); }
+
+    /* ─── ANIMACIONES ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards aparecen al scroll */
+    .card {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .card:hover { transform: translateY(-6px) !important; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .titulo-portada { font-size: clamp(2.2rem, 11vw, 3.5rem); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════ PORTADA ══════════════ -->
+  <section class="portada">
+    <div class="portada-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="diag-lines">
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- Badge semestre -->
+    <div class="badge-semestre">2° Semestre de IA</div>
+
+    <!-- Título principal -->
+    <h1 class="titulo-portada">
+      <span class="line-blanco">Portafolio de</span>
+      <span class="line-azul">Cultura</span>
+      <span class="line-rojo">Digital <span class="num-2">2</span></span>
+    </h1>
+
+    <p class="subtitulo-portada">Actividades &amp; Proyectos · 2025</p>
+
+    <!-- Barra de color -->
+    <div class="titulo-bar">
+      <div class="bar-seg azul"></div>
+      <div class="bar-seg rojo"></div>
+      <div class="bar-seg naranja"></div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint">
+      <div class="scroll-arrow"></div>
+      <span>Tareas</span>
+    </div>
+  </section>
+
+  <div class="divisor"></div>
+
+  <!-- ══════════════ SECCIÓN TAREAS ══════════════ -->
+  <section class="seccion-tareas">
+
+    <div class="seccion-header">
+      <h2>Tareas</h2>
+      <div class="header-line"></div>
+      <span class="header-num">// 00</span>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- ── CARD 1 ── -->
+      <div class="card">
+        <div class="card-imagen">
+          <!-- Reemplaza el src con la imagen de tu tarea -->
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Tarea 1"/>
+          <div class="card-imagen-overlay"></div>
+          <span class="card-num">T · 01</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 01</span>
+          <h3 class="card-titulo">Nombre de la Tarea</h3>
+          <p class="card-descripcion">
+            Escribe aquí una breve descripción de tu tarea. Explica el tema, objetivo o herramienta utilizada. Este espacio es para contexto previo.
+          </p>
+          <a href="#" class="btn-ver">
+            <span>Ver tarea</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- ── CARD 2 ── -->
+      <div class="card">
+        <div class="card-imagen">
+          <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&q=80" alt="Tarea 2"/>
+          <div class="card-imagen-overlay"></div>
+          <span class="card-num">T · 02</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 02</span>
+          <h3 class="card-titulo">Nombre de la Tarea</h3>
+          <p class="card-descripcion">
+            Escribe aquí una breve descripción de tu tarea. Explica el tema, objetivo o herramienta utilizada. Este espacio es para contexto previo.
+          </p>
+          <a href="#" class="btn-ver">
+            <span>Ver tarea</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- ── CARD 3 ── -->
+      <div class="card">
+        <div class="card-imagen">
+          <img src="https://images.unsplash.com/photo-1620825937374-87fc7d6bddc2?w=600&q=80" alt="Tarea 3"/>
+          <div class="card-imagen-overlay"></div>
+          <span class="card-num">T · 03</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 03</span>
+          <h3 class="card-titulo">Nombre de la Tarea</h3>
+          <p class="card-descripcion">
+            Escribe aquí una breve descripción de tu tarea. Explica el tema, objetivo o herramienta utilizada. Este espacio es para contexto previo.
+          </p>
+          <a href="#" class="btn-ver">
+            <span>Ver tarea</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- ── CARD 4 (sin imagen / placeholder) ── -->
+      <div class="card">
+        <div class="card-imagen">
+          <div class="card-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+            </svg>
+            <span class="placeholder-text">Imagen de tarea</span>
+          </div>
+          <div class="card-imagen-overlay"></div>
+          <span class="card-num">T · 04</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 04</span>
+          <h3 class="card-titulo">Nombre de la Tarea</h3>
+          <p class="card-descripcion">
+            Escribe aquí una breve descripción de tu tarea. Explica el tema, objetivo o herramienta utilizada. Este espacio es para contexto previo.
+          </p>
+          <a href="#" class="btn-ver">
+            <span>Ver tarea</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- ── CARD 5 ── -->
+      <div class="card">
+        <div class="card-imagen">
+          <div class="card-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+            </svg>
+            <span class="placeholder-text">Imagen de tarea</span>
+          </div>
+          <div class="card-imagen-overlay"></div>
+          <span class="card-num">T · 05</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 05</span>
+          <h3 class="card-titulo">Nombre de la Tarea</h3>
+          <p class="card-descripcion">
+            Escribe aquí una breve descripción de tu tarea. Explica el tema, objetivo o herramienta utilizada. Este espacio es para contexto previo.
+          </p>
+          <a href="#" class="btn-ver">
+            <span>Ver tarea</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- ── CARD 6 ── -->
+      <div class="card">
+        <div class="card-imagen">
+          <div class="card-placeholder">
+            <svg class="placeholder-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+            </svg>
+            <span class="placeholder-text">Imagen de tarea</span>
+          </div>
+          <div class="card-imagen-overlay"></div>
+          <span class="card-num">T · 06</span>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Tarea 06</span>
+          <h3 class="card-titulo">Nombre de la Tarea</h3>
+          <p class="card-descripcion">
+            Escribe aquí una breve descripción de tu tarea. Explica el tema, objetivo o herramienta utilizada. Este espacio es para contexto previo.
+          </p>
+          <a href="#" class="btn-ver">
+            <span>Ver tarea</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /cards-grid -->
+  </section>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer>
+    <p>Portafolio · Cultura Digital 2 · 2° Semestre IA · <span>2025</span></p>
+  </footer>
+
+  <!-- ── Script: aparición de cards al hacer scroll ── -->
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Delay escalonado por posición en el grid
+          const idx = Array.from(cards).indexOf(entry.target);
+          entry.target.style.transitionDelay = `${(idx % 3) * 0.1}s`;
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+
+</body>
+</html>

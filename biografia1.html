@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML - Investigación | 2-A Inteligencia Artificial</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --rojo: #C0190F;
+    --rojo-oscuro: #8B0000;
+    --rojo-claro: #E84040;
+    --negro: #0A0A0A;
+    --negro-2: #111111;
+    --negro-3: #1A1A1A;
+    --gris-oscuro: #222222;
+    --gris: #333333;
+    --blanco: #F5F0EE;
+    --blanco-2: #EAE4E0;
+  }
+
+  body {
+    background-color: var(--negro);
+    color: var(--blanco);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── ENCABEZADO ── */
+  header {
+    background-color: var(--negro-2);
+    border-bottom: 1px solid var(--rojo-oscuro);
+    padding: 3rem 4rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--rojo);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+
+  .titulo-principal {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 15vw, 10rem);
+    color: var(--rojo);
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+  }
+
+  .subtitulo-header {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: #666;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: right;
+    line-height: 1.9;
+  }
+
+  .subtitulo-header strong {
+    color: var(--rojo-claro);
+    font-weight: 500;
+  }
+
+  .linea-separadora {
+    height: 1px;
+    background: linear-gradient(to right, var(--rojo), transparent);
+    margin: 1.5rem 0;
+  }
+
+  .meta-info {
+    display: flex;
+    gap: 3rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  .meta-info span { color: var(--blanco-2); }
+
+  /* ── LAYOUT PRINCIPAL ── */
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  /* ── SECCIONES ── */
+  section {
+    margin-bottom: 4rem;
+    position: relative;
+  }
+
+  .seccion-numero {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--gris);
+    position: absolute;
+    top: -1.5rem;
+    right: 0;
+    line-height: 1;
+    user-select: none;
+    letter-spacing: 0.05em;
+  }
+
+  h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rojo-claro);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--gris-oscuro);
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: #B0A8A4;
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+
+  p strong {
+    color: var(--blanco);
+    font-weight: 500;
+  }
+
+  /* ── CITA DESTACADA ── */
+  .cita {
+    border-left: 3px solid var(--rojo);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: var(--negro-3);
+  }
+
+  .cita p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: #888;
+    margin: 0;
+  }
+
+  /* ── TABLA DE ETIQUETAS ── */
+  .tabla-wrapper {
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+
+  thead tr {
+    background: var(--rojo-oscuro);
+  }
+
+  th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blanco);
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.65rem;
+  }
+
+  td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--gris-oscuro);
+    color: #A09890;
+    vertical-align: top;
+  }
+
+  td:first-child {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--rojo-claro);
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+
+  tr:hover td {
+    background: var(--negro-3);
+  }
+
+  /* ── TARJETAS DE VERSIONES ── */
+  .grid-versiones {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-oscuro);
+    margin: 1.5rem 0;
+  }
+
+  .version-card {
+    background: var(--negro-2);
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+
+  .version-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    color: var(--rojo);
+    line-height: 1;
+    display: block;
+  }
+
+  .version-year {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: #555;
+    letter-spacing: 0.15em;
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  .version-desc {
+    font-size: 0.7rem;
+    color: #666;
+    margin-top: 0.5rem;
+    line-height: 1.4;
+  }
+
+  /* ── LISTA DE CARACTERÍSTICAS ── */
+  .lista-features {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+
+  .lista-features li {
+    font-size: 0.85rem;
+    color: #908880;
+    padding: 0.6rem 0.75rem;
+    border-left: 2px solid var(--rojo-oscuro);
+    background: var(--negro-3);
+    line-height: 1.4;
+  }
+
+  .lista-features li strong {
+    display: block;
+    color: var(--blanco-2);
+    font-size: 0.75rem;
+    margin-bottom: 0.2rem;
+    font-weight: 500;
+  }
+
+  /* ── CÓDIGO EJEMPLO ── */
+  .code-block {
+    background: var(--negro-3);
+    border: 1px solid var(--gris);
+    border-left: 3px solid var(--rojo);
+    padding: 1.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 1.9;
+    color: #888;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+  }
+
+  .code-block .tag { color: var(--rojo-claro); }
+  .code-block .attr { color: #C4A882; }
+  .code-block .val { color: #82A87C; }
+  .code-block .comment { color: #555; }
+  .code-block .text-content { color: #A0978E; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--negro-2);
+    border-top: 1px solid var(--gris-oscuro);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-autor {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: #444;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 2;
+  }
+
+  .footer-autor strong {
+    color: var(--rojo-claro);
+    font-weight: 500;
+  }
+
+  .footer-marca {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gris);
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 640px) {
+    header { padding: 2rem 1.5rem; }
+    .header-top { flex-direction: column; gap: 1rem; }
+    .subtitulo-header { text-align: left; }
+    .meta-info { flex-direction: column; gap: 0.5rem; }
+    .lista-features { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; padding: 1.5rem; }
+    .seccion-numero { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1 class="titulo-principal">HTML</h1>
+    <div class="subtitulo-header">
+      Investigación Documental<br>
+      Grado: <strong>2-A · Inteligencia Artificial</strong><br>
+      Hecho por:<br>
+      <strong>Angel Santiago Castro González</strong>
+    </div>
+  </div>
+  <div class="linea-separadora"></div>
+  <div class="meta-info">
+    <div>Materia <span>Programación Web</span></div>
+    <div>Tema <span>HyperText Markup Language</span></div>
+    <div>Tipo <span>Investigación</span></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- SECCIÓN 1: ¿QUÉ ES HTML? -->
+  <section>
+    <div class="seccion-numero">01</div>
+    <h2>¿Qué es HTML?</h2>
+    <p>
+      <strong>HTML</strong> (HyperText Markup Language) es el lenguaje estándar de marcado utilizado para 
+      crear y estructurar el contenido de páginas web. No es un lenguaje de programación como tal, sino 
+      un lenguaje de <strong>marcado semántico</strong> que le indica al navegador cómo organizar y mostrar 
+      el contenido al usuario.
+    </p>
+    <p>
+      Fue creado por el físico y científico informático británico <strong>Tim Berners-Lee</strong> en 1991 
+      mientras trabajaba en el CERN. Su objetivo original era facilitar el intercambio de documentos 
+      científicos entre investigadores de todo el mundo a través de una red hipervínculada.
+    </p>
+    <div class="cita">
+      <p>
+        "El poder de la Web está en su universalidad. Que todo el mundo pueda acceder a ella, 
+        independientemente de su discapacidad, es un aspecto esencial." — Tim Berners-Lee
+      </p>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 2: HISTORIA Y VERSIONES -->
+  <section>
+    <div class="seccion-numero">02</div>
+    <h2>Historia y versiones</h2>
+    <p>
+      A lo largo de los años, HTML ha evolucionado significativamente desde su primera especificación 
+      informal. Cada nueva versión incorporó características que respondían a las necesidades crecientes 
+      de la web moderna.
+    </p>
+    <div class="grid-versiones">
+      <div class="version-card">
+        <span class="version-num">1.0</span>
+        <span class="version-year">1991</span>
+        <p class="version-desc">Primer borrador informal por Tim Berners-Lee. 18 etiquetas básicas.</p>
+      </div>
+      <div class="version-card">
+        <span class="version-num">2.0</span>
+        <span class="version-year">1995</span>
+        <p class="version-desc">Primera versión estandarizada por el IETF. Formularios y tablas.</p>
+      </div>
+      <div class="version-card">
+        <span class="version-num">3.2</span>
+        <span class="version-year">1997</span>
+        <p class="version-desc">Publicada por el W3C. Soporte para scripts y applets.</p>
+      </div>
+      <div class="version-card">
+        <span class="version-num">4.0</span>
+        <span class="version-year">1997</span>
+        <p class="version-desc">Separación entre estructura y presentación. CSS integrado.</p>
+      </div>
+      <div class="version-card">
+        <span class="version-num">5.0</span>
+        <span class="version-year">2014</span>
+        <p class="version-desc">Estándar actual. Audio, video, canvas, semántica avanzada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 3: ETIQUETAS PRINCIPALES -->
+  <section>
+    <div class="seccion-numero">03</div>
+    <h2>Etiquetas principales</h2>
+    <p>
+      Las <strong>etiquetas</strong> (tags) son los bloques de construcción fundamentales de HTML. 
+      Se escriben entre corchetes angulares y generalmente vienen en pares: una etiqueta de apertura 
+      y una de cierre.
+    </p>
+    <div class="tabla-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Etiqueta</th>
+            <th>Nombre</th>
+            <th>Función</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>&lt;html&gt;</td>
+            <td>Raíz</td>
+            <td>Elemento raíz que contiene todo el documento HTML.</td>
+          </tr>
+          <tr>
+            <td>&lt;head&gt;</td>
+            <td>Cabecera</td>
+            <td>Metadatos del documento: título, estilos, scripts y charset.</td>
+          </tr>
+          <tr>
+            <td>&lt;body&gt;</td>
+            <td>Cuerpo</td>
+            <td>Contenido visible de la página web para el usuario.</td>
+          </tr>
+          <tr>
+            <td>&lt;h1&gt;–&lt;h6&gt;</td>
+            <td>Encabezados</td>
+            <td>Títulos jerárquicos de mayor (h1) a menor (h6) importancia.</td>
+          </tr>
+          <tr>
+            <td>&lt;p&gt;</td>
+            <td>Párrafo</td>
+            <td>Define un bloque de texto como párrafo independiente.</td>
+          </tr>
+          <tr>
+            <td>&lt;a&gt;</td>
+            <td>Ancla / Enlace</td>
+            <td>Crea hipervínculos hacia otras páginas, secciones o archivos.</td>
+          </tr>
+          <tr>
+            <td>&lt;img&gt;</td>
+            <td>Imagen</td>
+            <td>Incrusta una imagen en el documento. Etiqueta vacía (sin cierre).</td>
+          </tr>
+          <tr>
+            <td>&lt;div&gt;</td>
+            <td>División</td>
+            <td>Contenedor genérico de bloque para agrupar elementos.</td>
+          </tr>
+          <tr>
+            <td>&lt;span&gt;</td>
+            <td>Extensión</td>
+            <td>Contenedor genérico en línea para aplicar estilos parciales.</td>
+          </tr>
+          <tr>
+            <td>&lt;form&gt;</td>
+            <td>Formulario</td>
+            <td>Agrupa controles interactivos para la captura de datos.</td>
+          </tr>
+          <tr>
+            <td>&lt;table&gt;</td>
+            <td>Tabla</td>
+            <td>Estructura datos en filas y columnas con formato tabular.</td>
+          </tr>
+          <tr>
+            <td>&lt;ul&gt; / &lt;ol&gt;</td>
+            <td>Listas</td>
+            <td>Lista desordenada (bullets) u ordenada (numerada) respectivamente.</td>
+          </tr>
+          <tr>
+            <td>&lt;header&gt;</td>
+            <td>Encabezado</td>
+            <td>Sección semántica para la cabecera de la página o sección.</td>
+          </tr>
+          <tr>
+            <td>&lt;footer&gt;</td>
+            <td>Pie</td>
+            <td>Sección semántica para el pie de página o sección.</td>
+          </tr>
+          <tr>
+            <td>&lt;nav&gt;</td>
+            <td>Navegación</td>
+            <td>Contenedor semántico para menús de navegación principal.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 4: CARACTERÍSTICAS DE HTML5 -->
+  <section>
+    <div class="seccion-numero">04</div>
+    <h2>Características de HTML5</h2>
+    <p>
+      HTML5 es la versión más reciente y ampliamente adoptada del estándar. Introdujo una gran cantidad 
+      de elementos nuevos enfocados en la semántica, multimedia e interactividad sin necesidad de plugins externos.
+    </p>
+    <ul class="lista-features">
+      <li>
+        <strong>Semántica mejorada</strong>
+        Etiquetas como &lt;article&gt;, &lt;section&gt;, &lt;aside&gt; dan significado al contenido.
+      </li>
+      <li>
+        <strong>Audio y Video nativo</strong>
+        &lt;audio&gt; y &lt;video&gt; permiten multimedia sin Flash ni plugins.
+      </li>
+      <li>
+        <strong>Canvas API</strong>
+        &lt;canvas&gt; permite dibujar gráficos 2D directamente con JavaScript.
+      </li>
+      <li>
+        <strong>Almacenamiento local</strong>
+        localStorage y sessionStorage guardan datos en el navegador del cliente.
+      </li>
+      <li>
+        <strong>Geolocalización</strong>
+        La API Geolocation permite obtener la ubicación del usuario con permiso.
+      </li>
+      <li>
+        <strong>Web Workers</strong>
+        Permite ejecutar scripts en segundo plano sin bloquear la interfaz.
+      </li>
+    </ul>
+  </section>
+
+  <!-- SECCIÓN 5: ESTRUCTURA BÁSICA -->
+  <section>
+    <div class="seccion-numero">05</div>
+    <h2>Estructura básica de un documento</h2>
+    <p>
+      Todo documento HTML válido debe seguir una estructura jerárquica bien definida. El siguiente 
+      ejemplo muestra el esqueleto mínimo requerido por el estándar HTML5:
+    </p>
+    <div class="code-block">
+<span class="comment">&lt;!-- Declaración del tipo de documento --&gt;</span><br>
+<span class="tag">&lt;!DOCTYPE</span> <span class="attr">html</span><span class="tag">&gt;</span><br>
+<br>
+<span class="tag">&lt;html</span> <span class="attr">lang=</span><span class="val">"es"</span><span class="tag">&gt;</span><br>
+<br>
+&nbsp;&nbsp;<span class="tag">&lt;head&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;meta</span> <span class="attr">charset=</span><span class="val">"UTF-8"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;meta</span> <span class="attr">name=</span><span class="val">"viewport"</span> <span class="attr">content=</span><span class="val">"width=device-width"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span><span class="text-content">Mi primera página web</span><span class="tag">&lt;/title&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;link</span> <span class="attr">rel=</span><span class="val">"stylesheet"</span> <span class="attr">href=</span><span class="val">"estilos.css"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span><br>
+<br>
+&nbsp;&nbsp;<span class="tag">&lt;body&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;header&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span><span class="text-content">Título principal</span><span class="tag">&lt;/h1&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;nav&gt;</span><span class="text-content">Menú de navegación</span><span class="tag">&lt;/nav&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;/header&gt;</span><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;main&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;p&gt;</span><span class="text-content">Contenido principal aquí.</span><span class="tag">&lt;/p&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;/main&gt;</span><br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;footer&gt;</span><span class="text-content">Pie de página</span><span class="tag">&lt;/footer&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;/body&gt;</span><br>
+<br>
+<span class="tag">&lt;/html&gt;</span>
+    </div>
+  </section>
+
+  <!-- SECCIÓN 6: CONCLUSIÓN -->
+  <section>
+    <div class="seccion-numero">06</div>
+    <h2>Conclusión</h2>
+    <p>
+      HTML es la columna vertebral de la World Wide Web. Sin él, el intercambio de información en 
+      internet tal como lo conocemos hoy no existiría. Su evolución constante, guiada por el 
+      <strong>W3C (World Wide Web Consortium)</strong> y el <strong>WHATWG</strong>, garantiza que 
+      el lenguaje siga adaptándose a las necesidades tecnológicas del futuro.
+    </p>
+    <p>
+      Comprender HTML profundamente no solo es el primer paso para convertirse en desarrollador web, 
+      sino que también proporciona una comprensión fundamental de cómo funciona la comunicación 
+      digital en el siglo XXI. Para un estudiante de <strong>Inteligencia Artificial</strong>, 
+      conocer HTML es esencial para construir interfaces que conecten modelos inteligentes con los 
+      usuarios finales.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-autor">
+    Hecho por:<br>
+    <strong>Angel Santiago Castro González</strong><br>
+    Grado: <strong>2-A · Inteligencia Artificial</strong>
+  </div>
+  <div class="footer-marca">HTML</div>
+</footer>
+
+</body>
+</html>
